@@ -41,6 +41,7 @@ class IgnoreEmploymentExpensesControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().post(requestBody))
         response.status shouldBe NO_CONTENT
         response.body.isEmpty shouldBe true
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
@@ -53,6 +54,7 @@ class IgnoreEmploymentExpensesControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().post(requestBody))
         response.status shouldBe NO_CONTENT
         response.body.isEmpty shouldBe true
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
@@ -70,6 +72,8 @@ class IgnoreEmploymentExpensesControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().post(requestBody))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -95,6 +99,8 @@ class IgnoreEmploymentExpensesControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().post(requestBody))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

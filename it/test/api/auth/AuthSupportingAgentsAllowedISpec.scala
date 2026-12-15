@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -75,6 +75,7 @@ abstract class AuthSupportingAgentsAllowedISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = sendMtdRequest(request)
         response.status shouldBe expectedMtdSuccessStatus
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -95,6 +96,7 @@ abstract class AuthSupportingAgentsAllowedISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = sendMtdRequest(request)
         response.status shouldBe expectedMtdSuccessStatus
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
   }

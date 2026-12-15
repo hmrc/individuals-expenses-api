@@ -37,6 +37,7 @@ class CreateAndAmendEmploymentExpensesControllerISpec extends IntegrationBaseSpe
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe NO_CONTENT
         response.body.isEmpty shouldBe true
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
@@ -47,6 +48,7 @@ class CreateAndAmendEmploymentExpensesControllerISpec extends IntegrationBaseSpe
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe NO_CONTENT
         response.body.isEmpty shouldBe true
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
@@ -61,6 +63,8 @@ class CreateAndAmendEmploymentExpensesControllerISpec extends IntegrationBaseSpe
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
           response.json shouldBe Json.toJson(NinoFormatError)
+          response.header("Content-Type") shouldBe Some("application/json")
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
         "an invalid taxYear is provided" in new NonTysTest {
           override val taxYear: String = "INVALID_TAXYEAR"
@@ -68,6 +72,8 @@ class CreateAndAmendEmploymentExpensesControllerISpec extends IntegrationBaseSpe
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
           response.json shouldBe Json.toJson(TaxYearFormatError)
+          response.header("Content-Type") shouldBe Some("application/json")
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
 
         "a taxYear with range of greater than a year is provided" in new NonTysTest {
@@ -76,6 +82,8 @@ class CreateAndAmendEmploymentExpensesControllerISpec extends IntegrationBaseSpe
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
           response.json shouldBe Json.toJson(RuleTaxYearRangeInvalidError)
+          response.header("Content-Type") shouldBe Some("application/json")
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
 
         "a taxYear below minimum is provided" in new NonTysTest {
@@ -84,6 +92,8 @@ class CreateAndAmendEmploymentExpensesControllerISpec extends IntegrationBaseSpe
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
           response.json shouldBe Json.toJson(RuleTaxYearNotSupportedError)
+          response.header("Content-Type") shouldBe Some("application/json")
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
 
         "an invalid amount is provided" in new NonTysTest {
@@ -117,6 +127,8 @@ class CreateAndAmendEmploymentExpensesControllerISpec extends IntegrationBaseSpe
             "/expenses/vehicleExpenses",
             "/expenses/mileageAllowanceRelief"
           ))))
+          response.header("Content-Type") shouldBe Some("application/json")
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
 
         "an empty body is provided" in new NonTysTest {
@@ -126,6 +138,8 @@ class CreateAndAmendEmploymentExpensesControllerISpec extends IntegrationBaseSpe
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
           response.json shouldBe Json.toJson(RuleIncorrectOrEmptyBodyError)
+          response.header("Content-Type") shouldBe Some("application/json")
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
 
         "an empty expenses body is provided" in new NonTysTest {
@@ -139,6 +153,8 @@ class CreateAndAmendEmploymentExpensesControllerISpec extends IntegrationBaseSpe
           val response: WSResponse = await(request().put(requestBodyJson))
           response.status shouldBe BAD_REQUEST
           response.json shouldBe Json.toJson(RuleIncorrectOrEmptyBodyError.withPath("/expenses"))
+          response.header("Content-Type") shouldBe Some("application/json")
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
       }
 
@@ -153,6 +169,8 @@ class CreateAndAmendEmploymentExpensesControllerISpec extends IntegrationBaseSpe
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
