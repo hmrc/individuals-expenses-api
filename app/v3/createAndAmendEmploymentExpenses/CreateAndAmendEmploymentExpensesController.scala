@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -35,7 +35,7 @@ class CreateAndAmendEmploymentExpensesController @Inject() (val authService: Enr
                                                             service: CreateAndAmendEmploymentExpensesService,
                                                             auditService: AuditService,
                                                             cc: ControllerComponents,
-                                                            idGenerator: IdGenerator)(implicit appConfig: AppConfig, ec: ExecutionContext)
+                                                            val idGenerator: IdGenerator)(implicit appConfig: AppConfig, ec: ExecutionContext)
     extends AuthorisedController(cc) {
 
   val endpointName = "create-amend-employment-expenses"
