@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -40,6 +40,7 @@ class DeleteOtherExpensesControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().delete())
         response.status shouldBe NO_CONTENT
         response.body.isEmpty shouldBe true
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
       "any valid TYS request is made" in new TysIfsTest with Test {
@@ -65,6 +66,7 @@ class DeleteOtherExpensesControllerISpec extends IntegrationBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -89,6 +91,8 @@ class DeleteOtherExpensesControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().delete())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
